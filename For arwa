@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رسالة حب إلى أروى</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4, #fbc2eb);
+      overflow: hidden;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.card {
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  max-width: 520px;
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #e91e63;
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #e91e63;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #d81b60;
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+  margin-top: 15px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: rgba(255,0,100,0.7);
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>  <!-- Music (user interaction required on some browsers) -->  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+  </audio>  <div class="card">
+    <h1>إلى أروى ❤️</h1>
+    <p>
+      أروى...<br><br>
+      يمكن ما أگدر أوصف كل اللي بداخلي بكلمات،
+      بس اللي أعرفه إنك صرتي أجمل شيء بحياتي.<br><br>
+      وجودك يغير يومي، يهديني، ويخليني أبتسم بدون سبب.<br><br>
+      مكانك بقلبي أكبر من أي كلام ممكن ينقال ❤️
+    </p><div class="buttons">
+  <button onclick="showMessage(1)">اضغطي هنا 💌</button>
+  <button onclick="showMessage(2)">رسالة ثانية 💭</button>
+  <button onclick="playMusic()">شغلي الأغنية 🎵</button>
+</div>
+
+<div id="msg1" class="hidden">
+  أنتِ مو بس حب... أنتِ راحتي.
+</div>
+
+<div id="msg2" class="hidden">
+  لو عندي أمنية، أختار أبقى وياك طول العمر.
+</div>
+
+  </div>  <script>
+    function showMessage(num) {
+      document.getElementById('msg' + num).classList.toggle('hidden');
+    }
+
+    function playMusic() {
+      document.getElementById('music').play();
+    }
+
+    // Generate floating hearts
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 300);
+  </script></body>
+</html>
